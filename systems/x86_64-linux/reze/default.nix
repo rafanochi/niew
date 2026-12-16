@@ -155,13 +155,6 @@
   # (e.g. man configuration.nix or on https://nixos.org/nixos/options.html).
   system.stateVersion = "26.05"; # Did you read the comment?
 
-  security.polkit.extraConfig = ''
-    polkit.addRule(function(action, subject) {
-      if (subject.isInGroup("wheel"))
-        return polkit.Result.YES;
-    });
-  '';
-
   services.relago = {
     enable = true;
     nix-config = "/home/rafa/niew";
@@ -170,7 +163,6 @@
   services.flatpak.enable = true;
   xdg.portal.enable = true;
 
-  steam.enable = true;
 
   programs.nix-data = {
     enable = true;
@@ -236,4 +228,9 @@
 
   # Include necessary base configurations
   batteries.enable = true;
+
+  # modules for work
+  sfw.enable = true;
+
+  steam.enable = true;
 }
