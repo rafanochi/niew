@@ -5,6 +5,11 @@
     # NixOS official package source, using the nixos-26.05 branch here
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
+    home-manager = {
+      url = "github:nix-community/home-manager";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     snowfall-lib = {
       url = "github:snowfallorg/lib";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -27,8 +32,10 @@
       url = "git+https://git.oss.uzinfocom.uz/xinux/modules?ref=main&shallow=1";
     };
 
-    apple-fonts.url = "github:pperanich/nix-apple-fonts";
-    apple-fonts.inputs.nixpkgs.follows = "nixpkgs";
+    apple-fonts = {
+      url = "github:pperanich/nix-apple-fonts";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -39,6 +46,7 @@
       src = ./.;
 
       systems.modules.nixos = with inputs; [
+        home-manager.nixosModules.home-manager
         relago.nixosModules.default
         nix-data.nixosModules.nix-data
         xinux-modules.nixosModules.shell
@@ -46,7 +54,6 @@
 
       snowfall = {
         namespace = "niew";
-
         meta = {
           name = "niew-flake";
           title = "Niew Flake";
