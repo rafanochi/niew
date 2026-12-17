@@ -65,6 +65,7 @@ with lib;
       nixd
       nil
       qutebrowser
+      firefox
     ];
   };
 }

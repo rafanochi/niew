@@ -41,5 +41,9 @@ with lib;
       platformTheme = "gnome";
       style = "adwaita-dark";
     };
+
+    
+  services.displayManager.gdm.enable = true;
+  services.desktopManager.gnome.enable = true;
   };
 }

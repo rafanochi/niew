@@ -24,14 +24,15 @@
   # boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
   boot.loader.limine.enable = true;
-  boot.loader.limine.secureBoot.enable = true;
-  boot.loader.limine.extraEntries = ''
-    /Windows
-        protocol: efi
-        path: boot():/EFI/Microsoft/Boot/bootmgfw.efi'';
+  # boot.loader.limine.secureBoot.enable = true;
+  # boot.loader.limine.extraEntries = ''
+    # /Windows
+        # protocol: efi
+        # path: boot():/EFI/Microsoft/Boot/bootmgfw.efi'';
 
   # Use latest kernel.
-  boot.kernelPackages = pkgs.linuxPackages_latest;
+  # boot.kernelPackages = pkgs.linuxPackages_latest;
+  boot.kernelPackages = pkgs.linuxPackages_zen;
 
   networking.hostName = "reze"; # Define your hostname.
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
@@ -153,7 +154,7 @@
   # this value at the release version of the first install of this system.
   # Before changing this value read the documentation for this option
   # (e.g. man configuration.nix or on https://nixos.org/nixos/options.html).
-  system.stateVersion = "26.05"; # Did you read the comment?
+  system.stateVersion = "26.11"; # Did you read the comment?
 
   services.relago = {
     enable = true;
@@ -174,18 +175,17 @@
   # GNOME
   # services.displayManager.gdm.enable = true;
   # services.desktopManager.gnome.enable = true;
-  # gnome.enable = true;
 
   # KDE
-  services = {
-    desktopManager.plasma6.enable = true;
+  # services = {
+    # desktopManager.plasma6.enable = true;
 
     # Default display manager for Plasma
-    displayManager.plasma-login-manager.enable = true;
+    # displayManager.plasma-login-manager.enable = true;
 
     # Optionally enable xserver
     # xserver.enable = true;
-  };
+  # };
 
   # virtualisation.waydroid.enable = true;
   # Newer kernel versions may need
@@ -231,6 +231,6 @@
 
   # modules for work
   sfw.enable = true;
-
   steam.enable = true;
+  gnome.enable = true;
 }
